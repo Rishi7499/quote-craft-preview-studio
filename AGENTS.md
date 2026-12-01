@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## QuoteAI
+- App pages live under the pathless `_app` layout (AppShell sidebar+header); `/` is the auth screen. Why: auth screen has no chrome.
+- Animations use framer-motion, transform/opacity only. Why: 60fps requirement.
+- Quote totals come from `computeTotals` in src/lib/quote-data.ts (GST 18%). Why: single source for money math.
+- Auth, uploads and downloads are demo-only state for now, ready to swap for Lovable Cloud.

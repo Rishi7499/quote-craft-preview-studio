@@ -31,6 +31,7 @@ use the editor.
 
 ## QuoteAI
 - App pages live under the pathless `_app` layout (AppShell sidebar+header); `/` is the auth screen. Why: auth screen has no chrome.
-- Animations use framer-motion, transform/opacity only. Why: 60fps requirement.
+- Animations use Framer Motion with transform/opacity and SVG stroke progress, respect reduced motion, and enter app routes in 0.12s without exit gating. Why: tactile feedback without blank navigation delays.
 - Quote totals come from `computeTotals` in src/lib/quote-data.ts (GST 18%). Why: single source for money math.
 - Auth, uploads and downloads are demo-only state for now, ready to swap for Lovable Cloud.
+- Interactive quote controls use MotionButton over the shared Button, and paper previews use invariant paper tokens. Why: consistent feedback and readable quotations in either theme.

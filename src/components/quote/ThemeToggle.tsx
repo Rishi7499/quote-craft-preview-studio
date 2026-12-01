@@ -1,3 +1,4 @@
+import { MotionButton } from "./motion";
 import { AnimatePresence, motion } from "framer-motion";
 import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -12,7 +13,7 @@ export function ThemeToggle() {
     localStorage.setItem("quoteai-theme", next ? "dark" : "light");
   };
   return (
-    <motion.button
+    <MotionButton variant="unstyled" size="unstyled"
       onClick={toggle}
       whileTap={{ scale: 0.92 }}
       aria-label="Toggle dark mode"
@@ -29,6 +30,6 @@ export function ThemeToggle() {
           </motion.span>
         </AnimatePresence>
       </motion.span>
-    </motion.button>
+    </MotionButton>
   );
 }

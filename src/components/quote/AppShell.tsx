@@ -1,4 +1,4 @@
-import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+﻿import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Crown, CreditCard, History, LayoutDashboard, LayoutTemplate, LifeBuoy, LogOut, Menu, Search, Settings, User, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -101,7 +101,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <label className="flex min-w-0 max-w-sm flex-1 items-center gap-2 rounded-lg border border-border bg-surface px-3 py-2 text-sm focus-within:border-brand focus-within:ring-3 focus-within:ring-brand/20">
             <Search className="h-4 w-4 shrink-0 text-muted-foreground" />
             <input ref={searchRef} placeholder="Search anything..." className="min-w-0 flex-1 bg-transparent outline-hidden placeholder:text-muted-foreground" />
-            <kbd className="hidden rounded-md border border-border bg-background px-1.5 text-[10px] text-muted-foreground sm:inline">⌘ + K</kbd>
+            <kbd className="hidden rounded-md border border-border bg-background px-1.5 text-[10px] text-muted-foreground sm:inline">âŒ˜ + K</kbd>
           </label>
           <div className="ml-auto flex shrink-0 items-center gap-3"><ThemeToggle /><ProfileMenu /></div>
         </header>
@@ -124,3 +124,4 @@ export function PageHeader({ title, subtitle, action }: { title: string; subtitl
     </div>
   );
 }
+

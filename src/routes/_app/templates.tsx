@@ -1,14 +1,17 @@
-import { createFileRoute } from "@tanstack/react-router";
+﻿import { createFileRoute } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import { CloudUpload, MoreVertical, Plus, Stamp } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/quote/AppShell";
 import { SlidingTabs } from "@/components/quote/SlidingTabs";
 import { MotionButton, Tilt, press, rise, stagger } from "@/components/quote/motion";
+import { EnterpriseTemplateEditor } from "@/components/quote/EnterpriseTemplateEditor";
+import { TemplateManagementCards } from "@/components/quote/TemplateManagementCards";
+import { extractTemplateSections, loadEnterpriseTemplates, saveEnterpriseTemplate, type EnterpriseTemplate } from "@/lib/enterprise-template";
 
 export const Route = createFileRoute("/_app/templates")({
-  head: () => ({ meta: [{ title: "Templates & Branding — QuoteAI" }, { name: "description", content: "Manage your logos, templates and branding." }, { property: "og:title", content: "Templates & Branding — QuoteAI" }, { property: "og:description", content: "Manage your logos, templates and branding." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "Templates & Branding â€” QuoteAI" }, { name: "description", content: "Manage your logos, templates and branding." }, { property: "og:title", content: "Templates & Branding â€” QuoteAI" }, { property: "og:description", content: "Manage your logos, templates and branding." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Templates,
 });
 
@@ -51,15 +54,21 @@ function AssetCard({ label, kind }: { label: string; kind: "logo" | "stamp" | "s
 function Templates() {
   const [tab, setTab] = useState<(typeof TABS)[number]>("Templates");
   const [active, setActive] = useState("Modern Blue");
-  const [custom, setCustom] = useState<string[]>([]);
+  const [custom, setCustom] = useState<EnterpriseTemplate[]>([]);
   const [drag, setDrag] = useState(false);
+  const [editorOpen, setEditorOpen] = useState(false);
+  const [editTemplate, setEditTemplate] = useState<EnterpriseTemplate | undefined>();
   const ref = useRef<HTMLInputElement>(null);
-  const add = (f?: File) => { if (!f) return; if (!/\.(docx|pdf)$/i.test(f.name)) { toast.error("Upload a .docx or .pdf"); return; } setCustom((c) => [...c, f.name.replace(/\.\w+$/, "")]); toast.success("Template uploaded"); };
+  useEffect(() => setCustom(loadEnterpriseTemplates()), []);
+  const add = async (f?: File) => { if (!f) return; if (!/\.(docx|pdf|txt|md)$/i.test(f.name)) { toast.error("Upload a .docx, .pdf, .txt or .md template"); return; } try { const extracted = await extractTemplateSections(f); setEditTemplate({ ...extracted, id: "", createdAt: "" }); setEditorOpen(true); } catch { toast.error("This template could not be read"); } }; 
+  const openNew = () => { setEditTemplate(undefined); setEditorOpen(true); };
+  const saveTemplate = (next: EnterpriseTemplate) => { saveEnterpriseTemplate(next); setCustom(loadEnterpriseTemplates()); setEditorOpen(false); setEditTemplate(undefined); };
   return (
     <>
       <PageHeader title="Templates & Branding" subtitle="Manage your logos, templates and branding elements"
-        action={<MotionButton variant="unstyled" size="unstyled" {...press} onClick={() => ref.current?.click()} className="shimmer flex items-center gap-2 rounded-lg bg-gradient-brand px-4 py-2.5 text-sm font-semibold text-brand-foreground shadow-brand"><Plus className="h-4 w-4" />Add New Template</MotionButton>} />
-      <input ref={ref} type="file" accept=".docx,.pdf" hidden onChange={(e) => add(e.target.files?.[0])} />
+        action={<MotionButton variant="unstyled" size="unstyled" {...press} onClick={openNew} className="shimmer flex items-center gap-2 rounded-lg bg-gradient-brand px-4 py-2.5 text-sm font-semibold text-brand-foreground shadow-brand"><Plus className="h-4 w-4" />Add New Template</MotionButton>} />
+      <input ref={ref} type="file" accept=".docx,.pdf,.txt,.md" hidden onChange={(e) => add(e.target.files?.[0])} />
+      <TemplateManagementCards />
       <SlidingTabs id="tpl" tabs={TABS} value={tab} onChange={setTab} className="mb-4" />
       <AnimatePresence mode="wait">
         <motion.div key={tab} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.12 }}>
@@ -70,16 +79,16 @@ function Templates() {
                   onClick={() => ref.current?.click()}
                   className={`flex h-full min-h-56 cursor-pointer flex-col items-center justify-center rounded-lg bg-card p-6 text-center ${drag ? "dash-border" : "border-2 border-dashed border-brand/40"}`}>
                   <motion.div animate={{ y: [0, -5, 0] }} transition={{ duration: 2.4, repeat: Infinity }}><CloudUpload className="h-10 w-10 text-brand" /></motion.div>
-                  <p className="mt-3 font-bold">Upload Template</p><p className="text-sm text-muted-foreground">(.docx, .pdf)</p>
+                  <p className="mt-3 font-bold">Upload Template</p><p className="text-sm text-muted-foreground">(.docx, .pdf, .txt, .md)</p>
                   <span className="mt-4 flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-brand text-brand-foreground shadow-brand"><Plus className="h-5 w-5" /></span>
                 </div>
               </motion.div>
-              {[...TPLS, ...custom.map((n) => ({ name: n, tag: "Custom", accent: "bg-brand" }))].map((t) => (
+              {[...TPLS, ...custom.map((n) => ({ name: n.name, tag: "Custom", accent: "bg-brand" }))].map((t) => (
                 <motion.div key={t.name} variants={rise}>
                   <Tilt className={`group h-full rounded-lg border bg-card p-4 shadow-card transition-shadow hover:shadow-brand ${active === t.name ? "border-brand" : "border-border"}`}>
                     <div className="relative"><MiniSheet accent={t.accent} /><MoreVertical className="absolute right-1 top-1 h-4 w-4 text-paper-muted" /></div>
                     <p className="mt-3 font-bold">{t.name}</p><p className="text-xs text-brand">{t.tag}</p>
-                    <MotionButton variant="unstyled" size="unstyled" {...press} onClick={() => { setActive(t.name); toast.success(`${t.name} is now your template`); }} className="shimmer mt-3 w-full rounded-lg bg-gradient-brand py-2 text-sm font-semibold text-brand-foreground">{active === t.name ? "In Use ✓" : "Use Template"}</MotionButton>
+                    <MotionButton variant="unstyled" size="unstyled" {...press} onClick={() => { setActive(t.name); toast.success(`${t.name} is now your template`); }} className="shimmer mt-3 w-full rounded-lg bg-gradient-brand py-2 text-sm font-semibold text-brand-foreground">{active === t.name ? "In Use âœ“" : "Use Template"}</MotionButton>
                   </Tilt>
                 </motion.div>
               ))}
@@ -99,6 +108,9 @@ function Templates() {
         <AssetCard label="Authorized Signature" kind="signature" />
         <MotionButton variant="unstyled" size="unstyled" onClick={() => toast("More asset types coming soon")} className="flex min-h-40 flex-col items-center justify-center rounded-lg border-2 border-dashed border-border text-sm text-muted-foreground hover:border-brand hover:text-brand"><Plus className="h-5 w-5" />Add More</MotionButton>
       </div>
+      <EnterpriseTemplateEditor open={editorOpen} template={editTemplate} onClose={() => { setEditorOpen(false); setEditTemplate(undefined); }} onSave={saveTemplate} />
     </>
   );
 }
+
+

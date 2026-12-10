@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
  * - Keep every @import in this top block, above @theme and the rest of the file. Install an
  *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
@@ -245,3 +245,141 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+.enterprise-preview-shell { overflow: hidden; }
+.enterprise-preview-hero { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin: -1rem -1rem 1rem; padding: 1.1rem 1.15rem; color: white; background: linear-gradient(120deg, oklch(0.2 0.045 250), oklch(0.29 0.055 245)); }
+.enterprise-preview-eyebrow { font-size: 9px; font-weight: 800; letter-spacing: .16em; color: oklch(.78 .06 210); }
+.enterprise-preview-hero h2 { margin-top: .35rem; font-size: 1.1rem; font-weight: 800; }
+.enterprise-preview-hero p:last-child { margin-top: .25rem; color: oklch(.78 .025 245); font-size: .75rem; }
+.enterprise-preview-status { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; border: 1px solid oklch(1 0 0 / 16%); border-radius: 999px; padding: .4rem .65rem; font-size: .7rem; font-weight: 700; color: oklch(.92 .02 245); }
+.enterprise-preview-status-dot { width: .45rem; height: .45rem; border-radius: 999px; background: oklch(.76 .16 155); box-shadow: 0 0 0 4px oklch(.76 .16 155 / 15%); }
+.proposal-document {
+  --proposal-ink: oklch(0.22 0.02 250);
+  --proposal-muted: oklch(0.45 0.02 255);
+  --proposal-line: oklch(0.88 0.01 255);
+  --proposal-accent: oklch(0.58 0.16 250);
+  --proposal-navy: oklch(0.19 0.05 252);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-inline: auto;
+  width: min(100%, 210mm);
+  color: var(--proposal-ink);
+  font-size: 11px;
+  line-height: 1.45;
+}
+.proposal-page { position: relative; display: flex; min-height: 297mm; flex-direction: column; break-after: page; page-break-after: always; background: white; padding: 18mm 17mm 20mm; box-shadow: var(--shadow-paper); }
+.proposal-page:last-child { break-after: auto; page-break-after: auto; }
+.proposal-print-header, .proposal-print-footer { display: flex; justify-content: space-between; gap: 1rem; font-size: 7px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: oklch(.58 .02 250); }
+.proposal-print-header { position: absolute; inset: 8mm 17mm auto; }
+.proposal-print-footer { position: absolute; inset: auto 17mm 8mm; letter-spacing: .04em; text-transform: none; font-weight: 600; }
+.proposal-page-number { white-space: nowrap; }
+.proposal-cover { overflow: hidden; justify-content: space-between; color: white; background: radial-gradient(circle at 84% 16%, oklch(.35 .08 245), transparent 30%), linear-gradient(145deg, oklch(.13 .04 255), oklch(.22 .06 250)); }
+.proposal-cover .proposal-print-header, .proposal-cover .proposal-print-footer { color: oklch(.76 .025 245); }
+.proposal-cover-top, .proposal-meta { display: flex; justify-content: space-between; gap: 1rem; }
+.proposal-mark-word { font-size: 2.3rem; font-weight: 900; font-style: italic; line-height: 1; color: white; }
+.proposal-mark-word span { color: oklch(0.7 0.17 48); }
+.proposal-mark > span, .proposal-confidential, .proposal-kicker { font-size: 9px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: oklch(.72 .03 245); }
+.proposal-cover-accent { width: 82px; height: 5px; margin-top: auto; background: oklch(.72 .18 48); box-shadow: 0 0 24px oklch(.72 .18 48 / 55%); }
+.proposal-cover-body { margin-top: 1.5rem; }
+.proposal-cover-eyebrow { color: oklch(.76 .18 48); font-size: 9px; font-weight: 900; letter-spacing: .16em; }
+.proposal-cover-title { margin-top: 0.8rem; max-width: 15ch; font-size: 2.35rem; font-weight: 900; line-height: 1.05; letter-spacing: -.03em; }
+.proposal-cover-client { margin-top: 1rem; max-width: 44ch; font-size: .95rem; line-height: 1.6; color: oklch(.8 .025 245); }
+.proposal-cover-client strong { color: white; }
+.proposal-cover-client-block { display: grid; gap: .18rem; align-self: flex-start; border-left: 2px solid oklch(.72 .18 48); padding: .7rem 1rem; background: oklch(0 0 0 / 18%); }
+.proposal-cover-client-block span, .proposal-cover-client-block small { color: oklch(.7 .025 245); font-size: .7rem; }
+.proposal-cover-client-block strong { font-size: 1.1rem; }
+.proposal-meta { border-top: 1px solid oklch(1 0 0 / 18%); padding-top: 1rem; }
+.proposal-meta dt { color: oklch(.67 .025 245); font-size: 8px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+.proposal-meta dd { margin-top: 0.25rem; font-weight: 800; color: white; }
+.proposal-kicker { margin-bottom: 0.35rem; }
+.proposal-title { max-width: 25ch; font-size: 1.65rem; font-weight: 900; line-height: 1.12; letter-spacing: -.025em; }
+.proposal-lead { margin-top: 0.9rem; max-width: 66ch; color: var(--proposal-muted); font-size: .92rem; line-height: 1.7; }
+.proposal-print-header + .proposal-kicker { margin-top: .5rem; }
+.proposal-copy { margin-top: 0.6rem; max-width: 68ch; }
+.proposal-rich-text { margin-top: .9rem; max-width: 68ch; color: var(--proposal-muted); font-size: .92rem; line-height: 1.7; }
+.proposal-rich-text p + p { margin-top: .55rem; }
+.proposal-rich-text .proposal-bullet { position: relative; padding-left: 1rem; color: var(--proposal-ink); }
+.proposal-rich-text .proposal-bullet::before { content: ""; position: absolute; left: 0; top: .65em; width: .35rem; height: .35rem; border-radius: 50%; background: oklch(.72 .18 48); }
+.proposal-architecture { margin-top: 1.35rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+.proposal-architecture > div { display: grid; gap: .35rem; min-height: 120px; border: 1px solid var(--proposal-line); border-top: 3px solid var(--proposal-accent); padding: .85rem; background: linear-gradient(145deg, oklch(.98 .005 250), oklch(.95 .012 250)); }
+.proposal-architecture span { color: var(--proposal-muted); font-size: .78rem; }
+.proposal-callout-label { font-size: 8px !important; font-weight: 900; letter-spacing: .12em; color: var(--proposal-accent) !important; }
+.proposal-roadmap { position: relative; margin-top: 1.35rem; display: grid; gap: .75rem; }
+.proposal-roadmap::before { content: ""; position: absolute; left: 17px; top: 18px; bottom: 18px; width: 2px; background: linear-gradient(var(--proposal-accent), var(--proposal-line)); }
+.proposal-phase-card { position: relative; display: grid; grid-template-columns: 36px 1fr; gap: .75rem; align-items: start; }
+.proposal-phase-index { z-index: 1; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: white; background: var(--proposal-accent); font-size: .72rem; font-weight: 900; }
+.proposal-phase-card > div { border: 1px solid var(--proposal-line); border-radius: 4px; padding: .7rem .85rem; background: white; box-shadow: 0 4px 12px oklch(.2 .02 250 / 6%); }
+.proposal-phase-card small { font-size: .66rem; font-weight: 900; letter-spacing: .1em; color: var(--proposal-accent); }
+.proposal-phase-card p { margin-top: .25rem; color: var(--proposal-muted); }
+.proposal-support-callout { margin-top: auto; border-left: 4px solid oklch(.72 .18 48); padding: .85rem 1rem; background: oklch(.97 .025 70); }
+.proposal-support-callout h3 { font-weight: 900; }
+.proposal-support-callout p { margin-top: .3rem; color: var(--proposal-muted); }
+.proposal-total { margin: 1rem 0 0 auto; width: min(100%, 260px); display: grid; gap: 0.4rem; }
+.proposal-total > div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--proposal-line); padding: 0.3rem 0; }
+.proposal-total > div:last-child { border-top: 2px solid var(--proposal-ink); border-bottom: 0; padding-top: 0.55rem; font-size: 1.05em; }
+.proposal-toc { margin-top: 1.5rem; display: grid; gap: 0.85rem; }
+.proposal-toc li, .proposal-capabilities { display: grid; }
+.proposal-toc li { grid-template-columns: auto 1fr auto; align-items: baseline; gap: 0.6rem; }
+.proposal-toc-no, .proposal-toc-page { font-weight: 700; color: var(--proposal-accent); }
+.proposal-toc-dots { border-bottom: 1px dotted var(--proposal-line); }
+.proposal-capabilities { margin-top: 1.35rem; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.proposal-capability-card { position: relative; display: grid; gap: .35rem; min-height: 112px; break-inside: avoid; border: 1px solid var(--proposal-line); border-radius: 4px; padding: 1rem; background: linear-gradient(145deg, white, oklch(.97 .008 250)); }
+.proposal-capability-index { font-size: .68rem; font-weight: 900; letter-spacing: .1em; color: var(--proposal-accent); }
+.proposal-capabilities h3, .proposal-subhead { font-size: .9rem; font-weight: 900; }
+.proposal-capabilities p { margin-top: .1rem; color: var(--proposal-muted); }
+.proposal-table { width: 100%; margin-top: 1rem; border-collapse: separate; border-spacing: 0; overflow: hidden; border: 1px solid var(--proposal-line); border-radius: 4px; break-inside: avoid; page-break-inside: avoid; }
+.proposal-table th, .proposal-table td { border-bottom: 1px solid var(--proposal-line); padding: .55rem .45rem; text-align: left; vertical-align: top; }
+.proposal-table tbody tr:nth-child(even) { background: oklch(.97 .008 250); }
+.proposal-table tbody tr:last-child td { border-bottom: 0; }
+.proposal-table th { color: white; background: var(--proposal-navy); font-size: 8px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+.proposal-boq-table th:nth-child(n+3), .proposal-boq-table td:nth-child(n+3) { text-align: right; }
+.proposal-commercial-banner { display: flex; gap: .8rem; margin-top: 1rem; }
+.proposal-commercial-banner > div { display: grid; gap: .2rem; flex: 1; border-left: 3px solid oklch(.72 .18 48); padding: .6rem .75rem; background: oklch(.97 .025 70); }
+.proposal-commercial-banner span { font-size: 8px; font-weight: 900; letter-spacing: .1em; color: var(--proposal-muted); }
+.proposal-commercial-banner strong { font-size: .8rem; }
+.proposal-subhead { margin-top: 1.25rem; }
+.proposal-list, .proposal-terms { margin-top: 0.6rem; display: grid; gap: 0.45rem; padding-left: 1.1rem; }
+.proposal-terms { list-style: decimal; }
+.proposal-list { list-style: disc; }
+.proposal-signatory { margin-top: auto; padding-top: 2rem; break-inside: avoid; width: 220px; }
+.proposal-sign-line { height: 42px; border-bottom: 1px solid var(--proposal-ink); }
+.proposal-sign-name { margin-top: 0.4rem; font-weight: 800; }
+.proposal-sign-role, .proposal-sign-label { color: var(--proposal-muted); }
+
+@font-face { font-family: "Noto Sans Enterprise"; src: local("Noto Sans"), local("Noto Sans Devanagari"); font-display: swap; }
+.proposal-document { font-family: "Noto Sans Enterprise", "Noto Sans", Arial, sans-serif; }
+.no-break { break-inside: avoid; page-break-inside: avoid; }
+.proposal-review-bar { display: grid; gap: .65rem; margin-bottom: 1rem; border: 1px solid var(--proposal-line); border-radius: .65rem; padding: .75rem; background: oklch(.98 .008 250); font-size: .75rem; }
+.proposal-review-heading, .proposal-review-grid { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.proposal-review-heading { color: var(--proposal-navy); }
+.proposal-review-heading span { border-left: 1px solid var(--proposal-line); padding-left: .75rem; }
+.review-ok { color: oklch(.48 .15 150); font-weight: 800; }
+.review-error { color: oklch(.55 .17 25); font-weight: 800; }
+.proposal-review-grid > div { display: flex; min-width: 120px; justify-content: space-between; gap: .75rem; border-radius: .35rem; padding: .45rem .6rem; background: white; }
+.proposal-review-grid span { color: var(--proposal-muted); }
+.proposal-review-issues { display: grid; gap: .25rem; }
+.proposal-review-issues button { display: inline-flex; align-items: center; gap: .35rem; color: var(--proposal-muted); text-align: left; }
+.proposal-review-issues button:hover { color: var(--proposal-accent); text-decoration: underline; }
+@page proposal { size: A4; margin: 0; }
+@media print {
+  @page { size: A4; margin: 0; }
+  html, body { width: 210mm; margin: 0 !important; padding: 0 !important; background: white !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  body * { visibility: hidden; }
+  .proposal-document, .proposal-document * { visibility: visible; font-family: "Noto Sans", "Plus Jakarta Sans", Arial, sans-serif !important; }
+  .proposal-document { position: absolute; left: 0; top: 0; width: 210mm; max-width: 210mm; margin: 0; padding: 0; background: white; z-index: 99999; }
+  .proposal-page { position: relative; width: 210mm; min-height: 296mm; box-sizing: border-box; box-shadow: none; padding: 10mm 13mm 11mm; page: proposal; break-after: page; page-break-after: always; display: flex; flex-direction: column; }
+  .proposal-page:last-child { break-after: auto; page-break-after: auto; }
+  .proposal-cover { background: #0f172a !important; color: #ffffff !important; padding: 18mm 16mm !important; }
+  .proposal-cover * { color: #ffffff !important; }
+  .proposal-print-header { position: static !important; margin-bottom: 6mm; padding-bottom: 2mm; border-bottom: 1px solid #e2e8f0; }
+  .proposal-print-footer { position: static !important; margin-top: auto; padding-top: 4mm; border-top: 1px solid #e2e8f0; }
+  .proposal-table thead { display: table-header-group; }
+  .proposal-table tr, .proposal-phase-card, .proposal-capability-card, .proposal-support-callout, .proposal-total { break-inside: avoid; page-break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
+  .enterprise-preview-shell { border: 0; box-shadow: none; padding: 0; }
+  .quotation-print-area, .quotation-print-area * { visibility: visible; font-family: "Noto Sans", "Plus Jakarta Sans", Arial, sans-serif !important; }
+  .quotation-print-area { position: fixed; left: 0; top: 0; width: 210mm; max-width: none; min-height: 296mm; aspect-ratio: auto; border: 0; border-radius: 0; box-shadow: none; z-index: 99999; background: white; }
+}
+
+

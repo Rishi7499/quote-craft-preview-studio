@@ -1,0 +1,8 @@
+import { formatINR } from "@/lib/quote-data";
+import type { ProposalCommercials } from "@/lib/proposal-schema";
+import { ProposalPage, SectionKicker, SectionTitle } from "./primitives";
+
+export function BoqCommercials({ commercials, companyName, pageNumber }: { commercials: ProposalCommercials; companyName: string; pageNumber: number }) {
+  const label = commercials.taxMode === "IGST" ? `IGST (${commercials.taxRate * 100}%)` : `CGST + SGST (${commercials.taxRate * 100}%)`;
+  return <ProposalPage companyName={companyName} pageNumber={pageNumber}><section id="proposal-commercials"><SectionKicker>07 / COMMERCIALS</SectionKicker><SectionTitle>Commercial proposal &amp; bill of materials</SectionTitle><div className="proposal-commercial-banner"><div><span>COMMERCIAL BASIS</span><strong>Uploaded BOQ / {label}</strong></div><div><span>LINE ITEMS</span><strong>{commercials.items.length} scoped items</strong></div></div><table className="proposal-table proposal-boq-table"><thead><tr><th>#</th><th>Description</th><th>Qty</th><th>Unit rate</th><th>Amount</th></tr></thead><tbody>{commercials.items.map((item, index) => <tr key={`${item.description}-${index}`}><td>{String(index + 1).padStart(2, "0")}</td><td><strong>{item.description}</strong></td><td>{item.quantity.toLocaleString("en-IN")}</td><td>{formatINR(item.unitPrice)}</td><td><strong>{formatINR(item.total)}</strong></td></tr>)}</tbody></table><div className="proposal-total"><div><span>Subtotal</span><strong>{formatINR(commercials.subtotal)}</strong></div><div><span>{label}</span><strong>{formatINR(commercials.taxAmount)}</strong></div><div><span>Grand Total</span><strong>{formatINR(commercials.grandTotal)}</strong></div></div></section></ProposalPage>;
+}

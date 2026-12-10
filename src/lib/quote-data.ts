@@ -8,13 +8,17 @@ export const sampleItems: LineItem[] = [
   { id: 3, description: "Fortinet Firewall", qty: 1, unitPrice: 125000 },
 ];
 
-export function computeTotals(items: LineItem[]) {
-  const subtotal = items.reduce((s, i) => s + i.qty * i.unitPrice, 0);
-  const gst = Math.round(subtotal * GST_RATE);
-  return { subtotal, gst, grandTotal: subtotal + gst };
+export function computeTotals(items: LineItem[], taxRate: number = GST_RATE) {
+  const rate = Number.isFinite(taxRate) ? taxRate : GST_RATE;
+  const subtotalPaise = items.reduce((sum, item) => sum + Math.max(0, Math.round(item.qty)) * Math.max(0, Math.round(item.unitPrice * 100)), 0);
+  const gstPaise = Math.round(subtotalPaise * rate);
+  const subtotal = subtotalPaise / 100;
+  const gst = gstPaise / 100;
+  return { subtotal, gst, grandTotal: (subtotalPaise + gstPaise) / 100 };
 }
 
-export const formatINR = (n: number) => "₹" + n.toLocaleString("en-IN");
+const inrFormatter = new Intl.NumberFormat("en-IN-u-nu-latn", { maximumFractionDigits: 0, minimumFractionDigits: 0 });
+export const formatINR = (n: number) => `₹${inrFormatter.format(Number.isFinite(n) ? Math.round(n) : 0)}`;
 
 export const historyRows = [
   { id: "QTN-2025-1024", date: "01 Dec 2025", file: "Client_List.xlsx" },

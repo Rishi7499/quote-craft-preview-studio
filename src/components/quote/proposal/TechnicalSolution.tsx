@@ -1,0 +1,5 @@
+import { ProposalPage, RichProposalText, SectionKicker, SectionTitle } from "./primitives";
+
+export function TechnicalSolution({ content, companyName, pageNumber }: { content: string; companyName: string; pageNumber: number }) {
+  return <ProposalPage companyName={companyName} pageNumber={pageNumber}><section id="proposal-technical"><SectionKicker>05 / ARCHITECTURE</SectionKicker><SectionTitle>Proposed technical solution</SectionTitle><RichProposalText content={content} /><div className="proposal-architecture"><div><span className="proposal-callout-label">01 / CONTROL</span><strong>Secure by design</strong><span>Only supplied hardware and verified facts are used.</span></div><div><span className="proposal-callout-label">02 / OPERATE</span><strong>Operationally ready</strong><span>Open dependencies remain visible before handover.</span></div><div><span className="proposal-callout-label">03 / ASSURE</span><strong>Evidence-led</strong><span>Unverified performance claims are not included.</span></div></div></section></ProposalPage>;
+}
